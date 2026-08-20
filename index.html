@@ -1,12 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Abdullah Wazir | GPA Calculator</title>
+    <title>GPA & CGPA Calculator | Abdullah Wazir</title>
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -15,73 +17,111 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7fb;
+            background: #f4f7f5;
             color: #172033;
-            min-height: 100vh;
         }
 
-        /* HEADER */
+        /* ================= HEADER ================= */
 
         header {
-            background: #111827;
-            color: white;
-            padding: 20px;
+            background: #ffffff;
+            border-bottom: 1px solid #dfe5e1;
         }
 
-        .navbar {
-            max-width: 1100px;
+        .header {
+            max-width: 1150px;
             margin: auto;
+            padding: 18px 20px;
 
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
 
-        .profile h2 {
-            font-size: 22px;
+        .university {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        .profile p {
-            margin-top: 5px;
-            color: #93c5fd;
+        /* Logo placeholder */
+
+        .logo {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+
+            background: #064e3b;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-weight: bold;
             font-size: 14px;
+
+            border: 3px solid #d4af37;
         }
 
-        .brand {
-            font-size: 14px;
-            color: #d1d5db;
+        .university h2 {
+            font-size: 19px;
+            color: #064e3b;
+        }
+
+        .university p {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .developer {
+            text-align: right;
+        }
+
+        .developer h3 {
+            font-size: 17px;
+        }
+
+        .developer p {
+            color: #2563eb;
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: bold;
         }
 
 
-        /* MAIN */
+        /* ================= MAIN ================= */
 
         main {
-            max-width: 1100px;
-            margin: 45px auto;
+            max-width: 1150px;
+            margin: 40px auto;
             padding: 0 20px;
         }
 
 
-        /* HERO */
+        /* ================= HERO ================= */
 
         .hero {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .hero h1 {
-            font-size: 40px;
-            color: #111827;
+            font-size: 38px;
+            color: #064e3b;
             margin-bottom: 10px;
         }
 
         .hero p {
             color: #6b7280;
-            font-size: 16px;
+            font-size: 15px;
         }
 
 
-        /* RESULT CARDS */
+        /* ================= RESULT CARDS ================= */
 
         .results {
             display: grid;
@@ -92,15 +132,17 @@
 
         .result-card {
             background: white;
-            border: 1px solid #e5e7eb;
+            padding: 24px;
             border-radius: 14px;
-            padding: 22px;
 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e1e7e3;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.05);
         }
 
         .result-card h3 {
-            font-size: 14px;
+            font-size: 13px;
             color: #6b7280;
             margin-bottom: 10px;
         }
@@ -108,52 +150,62 @@
         .result-number {
             font-size: 32px;
             font-weight: bold;
-            color: #111827;
         }
 
         .gpa-card {
-            background: #2563eb;
+            background: #064e3b;
             color: white;
             border: none;
         }
 
         .gpa-card h3 {
+            color: #d1fae5;
+        }
+
+        .cgpa-card {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+
+        .cgpa-card h3 {
             color: #dbeafe;
         }
 
-        .gpa-card .result-number {
-            color: white;
-        }
 
+        /* ================= CARD ================= */
 
-        /* CALCULATOR */
-
-        .calculator {
+        .card {
             background: white;
+            padding: 28px;
+
             border-radius: 16px;
-            padding: 30px;
 
-            border: 1px solid #e5e7eb;
+            border: 1px solid #e1e7e3;
 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
-        }
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.05);
 
-        .calculator-header {
             margin-bottom: 25px;
         }
 
-        .calculator-header h2 {
-            font-size: 22px;
+        .card-header {
+            margin-bottom: 22px;
         }
 
-        .calculator-header p {
+        .card-header h2 {
+            color: #064e3b;
+            font-size: 21px;
+        }
+
+        .card-header p {
             color: #6b7280;
-            font-size: 14px;
+            font-size: 13px;
             margin-top: 6px;
         }
 
 
-        /* TABLE */
+        /* ================= TABLE ================= */
 
         .table-wrapper {
             width: 100%;
@@ -163,37 +215,37 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 700px;
+            min-width: 760px;
         }
 
         th {
-            background: #f8fafc;
-            color: #6b7280;
-            font-size: 13px;
+            background: #f1f5f3;
+            padding: 13px;
 
-            padding: 14px;
             text-align: left;
 
-            border-bottom: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #4b5563;
         }
 
         td {
-            padding: 12px 14px;
-            border-bottom: 1px solid #f0f0f0;
+            padding: 12px 13px;
+            border-bottom: 1px solid #edf0ee;
         }
 
 
-        /* INPUT */
+        /* ================= INPUT ================= */
 
         input {
             width: 100%;
 
-            padding: 11px 12px;
+            padding: 10px 11px;
 
             border: 1px solid #d1d5db;
-            border-radius: 8px;
 
-            font-size: 14px;
+            border-radius: 7px;
+
+            font-size: 13px;
 
             outline: none;
         }
@@ -206,91 +258,120 @@
         }
 
 
-        /* AUTOMATIC VALUES */
+        /* ================= AUTOMATIC VALUES ================= */
 
         .grade {
             font-weight: bold;
             color: #2563eb;
         }
 
-        .grade-point {
+        .point {
             font-weight: bold;
-            color: #16a34a;
+            color: #059669;
         }
 
 
-        /* BUTTONS */
+        /* ================= BUTTONS ================= */
 
         .buttons {
             display: flex;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         button {
             border: none;
-            border-radius: 8px;
+            border-radius: 7px;
 
-            padding: 12px 18px;
+            padding: 11px 17px;
 
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
 
             cursor: pointer;
         }
 
-        .add-btn {
-            background: #eff6ff;
-            color: #2563eb;
+        .add {
+            background: #ecfdf5;
+            color: #047857;
         }
 
-        .reset-btn {
+        .calculate {
+            background: #2563eb;
+            color: white;
+        }
+
+        .reset {
             background: #f3f4f6;
             color: #374151;
         }
 
-        .remove-btn {
+        .remove {
             background: #fef2f2;
             color: #dc2626;
-
-            padding: 8px 12px;
-        }
-
-        .calculate-btn {
-            background: #16a34a;
-            color: white;
+            padding: 7px 11px;
         }
 
 
-        /* GRADING SCALE */
+        /* ================= CGPA ================= */
+
+        .semester-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .semester {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 12px;
+
+            align-items: center;
+
+            padding: 12px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 9px;
+        }
+
+        .semester label {
+            font-size: 11px;
+            color: #6b7280;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+
+        /* ================= SCALE ================= */
 
         .scale {
-            margin-top: 30px;
             background: #f8fafc;
-            border-radius: 12px;
             padding: 20px;
+            border-radius: 12px;
         }
 
         .scale h3 {
             font-size: 16px;
-            margin-bottom: 15px;
+            color: #064e3b;
+            margin-bottom: 14px;
         }
 
         .scale-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            gap: 8px;
         }
 
         .scale-item {
             background: white;
-            padding: 12px;
-            text-align: center;
-
             border: 1px solid #e5e7eb;
-            border-radius: 8px;
-
-            font-size: 13px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 7px;
+            font-size: 12px;
         }
 
         .scale-item strong {
@@ -298,51 +379,56 @@
         }
 
 
-        /* FOOTER */
+        /* ================= FOOTER ================= */
 
         footer {
             text-align: center;
-            padding: 30px 15px;
-
+            padding: 28px 15px;
             color: #6b7280;
-            font-size: 13px;
+            font-size: 12px;
         }
 
 
-        /* MOBILE */
+        /* ================= MOBILE ================= */
 
         @media (max-width: 768px) {
 
-            .navbar {
+            .header {
                 flex-direction: column;
-                gap: 8px;
                 text-align: center;
             }
 
-            .brand {
-                display: none;
+            .university {
+                flex-direction: column;
+            }
+
+            .developer {
+                text-align: center;
             }
 
             main {
-                margin: 30px auto;
+                margin: 28px auto;
                 padding: 0 12px;
             }
 
             .hero h1 {
-                font-size: 30px;
-            }
-
-            .hero p {
-                font-size: 14px;
-                line-height: 1.6;
+                font-size: 29px;
             }
 
             .results {
                 grid-template-columns: 1fr;
             }
 
-            .calculator {
+            .card {
                 padding: 18px;
+            }
+
+            .semester {
+                grid-template-columns: 1fr;
+            }
+
+            .semester button {
+                width: 100%;
             }
 
             .buttons {
@@ -359,20 +445,18 @@
         }
 
 
-        /* SMALL PHONE */
-
         @media (max-width: 450px) {
 
-            .profile h2 {
-                font-size: 20px;
+            .university h2 {
+                font-size: 17px;
             }
 
             .hero h1 {
-                font-size: 26px;
+                font-size: 25px;
             }
 
-            .calculator {
-                padding: 14px;
+            .result-number {
+                font-size: 28px;
             }
 
             .scale-grid {
@@ -381,28 +465,50 @@
         }
 
     </style>
+
 </head>
 
 
 <body>
 
 
-<!-- HEADER -->
+<!-- ================= HEADER ================= -->
 
 <header>
 
-    <div class="navbar">
+    <div class="header">
 
-        <div class="profile">
+        <div class="university">
 
-            <h2>Abdullah Wazir</h2>
+            <div class="logo">
+                UOS
+            </div>
 
-            <p>Cloud Engineer | Software Engineering Student</p>
+            <div>
+
+                <h2>
+                    University of Swat
+                </h2>
+
+                <p>
+                    Aspiring for Quality Education with Relevance
+                </p>
+
+            </div>
 
         </div>
 
-        <div class="brand">
-            Student GPA Tool
+
+        <div class="developer">
+
+            <h3>
+                Abdullah Wazir
+            </h3>
+
+            <p>
+                Cloud Engineer | Software Engineering Student
+            </p>
+
         </div>
 
     </div>
@@ -411,31 +517,35 @@
 
 
 
+<!-- ================= MAIN ================= -->
+
 <main>
 
 
-    <!-- HERO -->
-
     <section class="hero">
 
-        <h1>GPA Calculator</h1>
+        <h1>
+            GPA & CGPA Calculator
+        </h1>
 
         <p>
-            Enter your marks and credit hours to calculate your GPA.
+            Enter your marks and credit hours to calculate your academic performance.
         </p>
 
     </section>
 
 
 
-    <!-- RESULTS -->
+    <!-- ================= RESULTS ================= -->
 
     <section class="results">
 
 
         <div class="result-card gpa-card">
 
-            <h3>Semester GPA</h3>
+            <h3>
+                Semester GPA
+            </h3>
 
             <div
                 class="result-number"
@@ -447,15 +557,17 @@
         </div>
 
 
-        <div class="result-card">
+        <div class="result-card cgpa-card">
 
-            <h3>Total Credit Hours</h3>
+            <h3>
+                Overall CGPA
+            </h3>
 
             <div
                 class="result-number"
-                id="totalCredits"
+                id="cgpa"
             >
-                0
+                0.00
             </div>
 
         </div>
@@ -463,11 +575,13 @@
 
         <div class="result-card">
 
-            <h3>Total Subjects</h3>
+            <h3>
+                Total Credits
+            </h3>
 
             <div
                 class="result-number"
-                id="totalSubjects"
+                id="credits"
             >
                 0
             </div>
@@ -479,21 +593,21 @@
 
 
 
-    <!-- CALCULATOR -->
+    <!-- ================= GPA ================= -->
 
-    <section class="calculator">
+    <section class="card">
 
+        <div class="card-header">
 
-        <div class="calculator-header">
-
-            <h2>Enter Subject Marks</h2>
+            <h2>
+                Semester GPA Calculator
+            </h2>
 
             <p>
-                Grade points are calculated automatically from your marks.
+                Enter subject marks and credit hours. Grade points are calculated automatically.
             </p>
 
         </div>
-
 
 
         <div class="table-wrapper">
@@ -533,10 +647,8 @@
                 </thead>
 
 
-                <tbody id="subjectTable">
+                <tbody id="subjects">
 
-
-                    <!-- SUBJECT 1 -->
 
                     <tr>
 
@@ -544,17 +656,16 @@
                             <input
                                 type="text"
                                 placeholder="Mathematics"
-                                class="subject"
                             >
                         </td>
 
                         <td>
                             <input
                                 type="number"
-                                placeholder="3"
+                                class="credit"
                                 min="1"
                                 max="6"
-                                class="credit"
+                                placeholder="3"
                                 oninput="calculateGPA()"
                             >
                         </td>
@@ -562,25 +673,29 @@
                         <td>
                             <input
                                 type="number"
-                                placeholder="85"
+                                class="marks"
                                 min="0"
                                 max="100"
-                                class="marks"
+                                placeholder="85"
                                 oninput="calculateGPA()"
                             >
                         </td>
 
                         <td>
-                            <span class="grade">-</span>
+                            <span class="grade">
+                                -
+                            </span>
                         </td>
 
                         <td>
-                            <span class="grade-point">-</span>
+                            <span class="point">
+                                -
+                            </span>
                         </td>
 
                         <td>
                             <button
-                                class="remove-btn"
+                                class="remove"
                                 onclick="removeSubject(this)"
                             >
                                 Remove
@@ -597,37 +712,148 @@
         </div>
 
 
-
-        <!-- BUTTONS -->
-
         <div class="buttons">
 
             <button
-                class="add-btn"
+                class="add"
                 onclick="addSubject()"
             >
                 + Add Subject
             </button>
 
             <button
-                class="calculate-btn"
+                class="calculate"
                 onclick="calculateGPA()"
             >
                 Calculate GPA
             </button>
 
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CGPA ================= -->
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <h2>
+                CGPA Calculator
+            </h2>
+
+            <p>
+                Enter your previous semester GPA and credit hours.
+            </p>
+
+        </div>
+
+
+        <div
+            class="semester-list"
+            id="semesters"
+        >
+
+
+            <div class="semester">
+
+                <div>
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <input
+                        type="text"
+                        value="Semester 1"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        GPA
+                    </label>
+
+                    <input
+                        type="number"
+                        class="semester-gpa"
+                        min="0"
+                        max="4"
+                        step="0.01"
+                        placeholder="3.50"
+                        oninput="calculateCGPA()"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Credit Hours
+                    </label>
+
+                    <input
+                        type="number"
+                        class="semester-credit"
+                        min="1"
+                        placeholder="17"
+                        oninput="calculateCGPA()"
+                    >
+
+                </div>
+
+
+                <button
+                    class="remove"
+                    onclick="removeSemester(this)"
+                >
+                    Remove
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="buttons">
+
             <button
-                class="reset-btn"
-                onclick="resetCalculator()"
+                class="add"
+                onclick="addSemester()"
+            >
+                + Add Semester
+            </button>
+
+            <button
+                class="calculate"
+                onclick="calculateCGPA()"
+            >
+                Calculate CGPA
+            </button>
+
+            <button
+                class="reset"
+                onclick="resetAll()"
             >
                 Reset
             </button>
 
         </div>
 
+    </section>
 
 
-        <!-- GRADING SCALE -->
+
+    <!-- ================= GRADING SCALE ================= -->
+
+    <section class="card">
 
         <div class="scale">
 
@@ -691,7 +917,6 @@
 
         </div>
 
-
     </section>
 
 
@@ -710,9 +935,9 @@
 <script>
 
 
-/*
-    Convert marks into grade
-*/
+/* =========================================
+   MARKS → GRADE
+========================================= */
 
 function getGrade(marks) {
 
@@ -730,9 +955,9 @@ function getGrade(marks) {
 }
 
 
-/*
-    Convert marks into grade point
-*/
+/* =========================================
+   MARKS → GRADE POINT
+========================================= */
 
 function getGradePoint(marks) {
 
@@ -750,18 +975,17 @@ function getGradePoint(marks) {
 }
 
 
-/*
-    Calculate GPA
-*/
+/* =========================================
+   GPA
+========================================= */
 
 function calculateGPA() {
 
     const rows =
-        document.querySelectorAll("#subjectTable tr");
+        document.querySelectorAll("#subjects tr");
 
     let totalCredits = 0;
-    let totalGradePoints = 0;
-    let subjectCount = 0;
+    let totalPoints = 0;
 
 
     rows.forEach(row => {
@@ -776,7 +1000,7 @@ function calculateGPA() {
             row.querySelector(".grade");
 
         const pointDisplay =
-            row.querySelector(".grade-point");
+            row.querySelector(".point");
 
 
         const marks =
@@ -790,13 +1014,14 @@ function calculateGPA() {
             !isNaN(marks) &&
             !isNaN(credits) &&
             marks >= 0 &&
-            marks <= 100
+            marks <= 100 &&
+            credits > 0
         ) {
 
             const grade =
                 getGrade(marks);
 
-            const gradePoint =
+            const point =
                 getGradePoint(marks);
 
 
@@ -804,15 +1029,13 @@ function calculateGPA() {
                 grade;
 
             pointDisplay.textContent =
-                gradePoint.toFixed(2);
+                point.toFixed(2);
 
 
             totalCredits += credits;
 
-            totalGradePoints +=
-                gradePoint * credits;
-
-            subjectCount++;
+            totalPoints +=
+                point * credits;
 
         }
 
@@ -833,7 +1056,7 @@ function calculateGPA() {
     if (totalCredits > 0) {
 
         gpa =
-            totalGradePoints /
+            totalPoints /
             totalCredits;
 
     }
@@ -844,26 +1067,21 @@ function calculateGPA() {
         gpa.toFixed(2);
 
 
-    document.getElementById("totalCredits")
+    document.getElementById("credits")
         .textContent =
-        totalCredits;
-
-
-    document.getElementById("totalSubjects")
-        .textContent =
-        subjectCount;
+        totalCredits.toFixed(1);
 
 }
 
 
-/*
-    Add new subject
-*/
+/* =========================================
+   ADD SUBJECT
+========================================= */
 
 function addSubject() {
 
     const table =
-        document.getElementById("subjectTable");
+        document.getElementById("subjects");
 
 
     const row =
@@ -873,71 +1091,49 @@ function addSubject() {
     row.innerHTML = `
 
         <td>
-
             <input
                 type="text"
                 placeholder="Subject Name"
-                class="subject"
             >
-
         </td>
 
-
         <td>
-
             <input
                 type="number"
-                placeholder="3"
+                class="credit"
                 min="1"
                 max="6"
-                class="credit"
+                placeholder="3"
                 oninput="calculateGPA()"
             >
-
         </td>
 
-
         <td>
-
             <input
                 type="number"
-                placeholder="85"
+                class="marks"
                 min="0"
                 max="100"
-                class="marks"
+                placeholder="85"
                 oninput="calculateGPA()"
             >
-
         </td>
 
-
         <td>
-
-            <span class="grade">
-                -
-            </span>
-
+            <span class="grade">-</span>
         </td>
 
-
         <td>
-
-            <span class="grade-point">
-                -
-            </span>
-
+            <span class="point">-</span>
         </td>
 
-
         <td>
-
             <button
-                class="remove-btn"
+                class="remove"
                 onclick="removeSubject(this)"
             >
                 Remove
             </button>
-
         </td>
 
     `;
@@ -945,24 +1141,20 @@ function addSubject() {
 
     table.appendChild(row);
 
-    calculateGPA();
-
 }
 
 
-/*
-    Remove subject
-*/
+/* =========================================
+   REMOVE SUBJECT
+========================================= */
 
 function removeSubject(button) {
 
     const rows =
-        document.querySelectorAll(
-            "#subjectTable tr"
-        );
+        document.querySelectorAll("#subjects tr");
 
 
-    if (rows.length <= 1) {
+    if (rows.length === 1) {
 
         alert(
             "At least one subject is required."
@@ -983,16 +1175,206 @@ function removeSubject(button) {
 }
 
 
-/*
-    Reset calculator
-*/
+/* =========================================
+   ADD SEMESTER
+========================================= */
 
-function resetCalculator() {
+function addSemester() {
+
+    const container =
+        document.getElementById("semesters");
+
+
+    const number =
+        container.children.length + 1;
+
+
+    const semester =
+        document.createElement("div");
+
+
+    semester.className =
+        "semester";
+
+
+    semester.innerHTML = `
+
+        <div>
+
+            <label>
+                Semester
+            </label>
+
+            <input
+                type="text"
+                value="Semester ${number}"
+            >
+
+        </div>
+
+
+        <div>
+
+            <label>
+                GPA
+            </label>
+
+            <input
+                type="number"
+                class="semester-gpa"
+                min="0"
+                max="4"
+                step="0.01"
+                placeholder="3.50"
+                oninput="calculateCGPA()"
+            >
+
+        </div>
+
+
+        <div>
+
+            <label>
+                Credit Hours
+            </label>
+
+            <input
+                type="number"
+                class="semester-credit"
+                min="1"
+                placeholder="17"
+                oninput="calculateCGPA()"
+            >
+
+        </div>
+
+
+        <button
+            class="remove"
+            onclick="removeSemester(this)"
+        >
+            Remove
+        </button>
+
+    `;
+
+
+    container.appendChild(semester);
+
+}
+
+
+/* =========================================
+   REMOVE SEMESTER
+========================================= */
+
+function removeSemester(button) {
+
+    const semesters =
+        document.querySelectorAll(".semester");
+
+
+    if (semesters.length === 1) {
+
+        alert(
+            "At least one semester is required."
+        );
+
+        return;
+
+    }
+
+
+    button
+        .closest(".semester")
+        .remove();
+
+
+    calculateCGPA();
+
+}
+
+
+/* =========================================
+   CGPA
+========================================= */
+
+function calculateCGPA() {
+
+    const semesters =
+        document.querySelectorAll(".semester");
+
+
+    let totalCredits = 0;
+
+    let totalWeightedGPA = 0;
+
+
+    semesters.forEach(semester => {
+
+        const gpa =
+            parseFloat(
+                semester.querySelector(
+                    ".semester-gpa"
+                ).value
+            );
+
+
+        const credits =
+            parseFloat(
+                semester.querySelector(
+                    ".semester-credit"
+                ).value
+            );
+
+
+        if (
+            !isNaN(gpa) &&
+            !isNaN(credits) &&
+            gpa >= 0 &&
+            gpa <= 4 &&
+            credits > 0
+        ) {
+
+            totalWeightedGPA +=
+                gpa * credits;
+
+            totalCredits +=
+                credits;
+
+        }
+
+    });
+
+
+    let cgpa = 0;
+
+
+    if (totalCredits > 0) {
+
+        cgpa =
+            totalWeightedGPA /
+            totalCredits;
+
+    }
+
+
+    document.getElementById("cgpa")
+        .textContent =
+        cgpa.toFixed(2);
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+function resetAll() {
 
     location.reload();
 
 }
-
 
 </script>
 
